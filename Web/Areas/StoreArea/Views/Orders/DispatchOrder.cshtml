@@ -1,0 +1,227 @@
+﻿@model OrderDispatch
+
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+}
+<h2> Please fill Following Dispatch Details</h2>
+
+<html>
+<head>
+   
+</head>
+<body>
+    <!-- Order Summary -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-receipt"></i>
+                Order Summary
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- Order ID -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-hash"></i>
+                            Order ID
+                        </div>
+
+                        <h5 class="mt-2 mb-0">
+                            #@ViewBag.ProductOrderID
+                        </h5>
+
+                    </div>
+                </div>
+
+
+                <!-- User Name -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-person"></i>
+                            Customer
+                        </div>
+
+                        <h5 class="mt-2 mb-0">
+                            @ViewBag.UserName
+                        </h5>
+
+                    </div>
+                </div>
+
+
+                <!-- Payment Status -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-credit-card"></i>
+                            Payment Status
+                        </div>
+
+                        <div class="mt-2">
+
+                            @if (ViewBag.IsPaid == true)
+                            {
+                                <span class="badge bg-success fs-6 px-3 py-2">
+                                    <i class="bi bi-check-circle"></i>
+                                    Paid
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger fs-6 px-3 py-2">
+                                    <i class="bi bi-x-circle"></i>
+                                    Not Paid
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Total Amount -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-currency-rupee"></i>
+                            Total Amount
+                        </div>
+
+                        <h5 class="mt-2 mb-0 text-success">
+                            ₹ @ViewBag.TotalAmount
+                        </h5>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <hr />
+    <hr />
+
+
+    <div class="pagetitle">
+        <h1>Order Dispatch</h1>
+    </div>
+
+    <section class="section">
+        <div class="card">
+
+            <div class="card-body">
+
+                <div class="text-danger"> @TempData["Message"] </div>
+             
+                <form asp-action="DispatchOrder"
+                      method="post" enctype="multipart/form-data">
+                    <input type="hidden" value="@ViewBag.ProductOrderID" name="ProductOrderID" />
+                    <div class="mb-3">
+                        <label asp-for="OrderDispatchDate"
+                               class="form-label">
+                          Dispatch Date
+                        </label>
+                        <input asp-for="OrderDispatchDate" type="date" class="form-control" />
+
+                        <span asp-validation-for="OrderDispatchDate"
+                              class="text-danger">
+                        </span>
+
+                        <label asp-for="ExpectedReachDate"
+                               class="form-label">
+                            Expected Reach Date
+                        </label>
+
+                        <input asp-for="ExpectedReachDate" type="date" class="form-control" />
+
+                        <span asp-validation-for="ExpectedReachDate"
+                              class="text-danger">
+                        </span>
+
+                        <label asp-for="DocketNo"
+                               class="form-label">
+                            Docket No
+                        </label>
+
+                        <input asp-for="DocketNo"
+                               class="form-control"
+                               placeholder="Enter Docket No" />
+
+                        <span asp-validation-for="DocketNo"
+                              class="text-danger">
+                        </span>
+
+                        <label asp-for="DispatchAgencyID"
+                               class="form-label">
+                            Dispatch Agency
+                        </label>
+
+                        <select asp-for="DispatchAgencyID"
+                                asp-items="ViewBag.DispatchAgencys"
+                                class="form-select">
+
+                            <option value="">
+                                -- Select Agency --
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="DispatchAgencyID"
+                              class="text-danger">
+                        </span>
+
+
+                        <label asp-for="ContactPerson"
+                               class="form-label">
+                            Contact Person
+                        </label>
+
+                        <input asp-for="ContactPerson"
+                               class="form-control"
+                               placeholder="Enter Contact Person" />
+
+                        <span asp-validation-for="ContactPerson"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        <i class="bi bi-save"></i>
+                        Save
+
+                    </button>
+
+                    <a asp-action="GetOrders"
+                       class="btn btn-secondary">
+
+                        Back
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+   
+</body>
+</html>

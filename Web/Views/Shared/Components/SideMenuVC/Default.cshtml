@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Product>
+
+<div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav mx-auto">
+        <a href="index.html" class="nav-item nav-link active">Home</a>
+
+        @foreach (var temp in Model)
+        {
+
+            <a href="home.html" class="nav-item nav-link active">@temp.ProductName</a>
+
+        }
+
+    </div>
+</div>
+
+@* 
+
+@model IEnumerable<ProductCategory>
+
+<div class="collapse navbar-collapse" id="navbarCollapse">
+    <div class="navbar-nav mx-auto">
+        <a asp-area="" asp-controller="Home" asp-action="Index" class="nav-item nav-link active">Home</a>
+
+        @foreach (var temp in Model)
+        {
+            <a asp-area="" asp-controller="Home" asp-action="GetProducts" asp-route-catid="@temp.ProductCategoryID" class="nav-item nav-link active">@temp.ProductCategoryName</a>
+
+        }
+
+    </div>
+</div>
+ *@

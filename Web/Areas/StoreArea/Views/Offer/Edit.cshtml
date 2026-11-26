@@ -1,0 +1,39 @@
+﻿@model Offer
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">Edit</h5>
+        <div class="text-danger">
+            @TempData["Message"]
+        </div>
+     
+        <form asp-action="Edit" method="post" class="row g-3">
+
+          <input type="hidden" asp-for="OfferID" />
+
+            <div class="col-6">
+                <label class="form-label" asp-for="OfferTitle"></label>
+                <input asp-for="OfferTitle" class="form-control" />
+                <span asp-validation-for="OfferTitle" class="text-danger"></span>
+            </div>
+            <div class="col-6">
+                <label class="form-label" asp-for="OfferPercentage"></label>
+                <input asp-for="OfferPercentage" class="form-control" />
+                <span asp-validation-for="OfferPercentage" class="text-danger"></span>
+            </div>
+            <div class="col-6">
+                <label class="form-label" asp-for="ProductID"></label>
+                <select asp-for="ProductID" asp-items="ViewBag.Products" class="form-select">
+                    <option>--- Select Product---</option>
+                </select>
+                <span asp-validation-for="ProductID" class="text-danger"></span>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <a class="btn btn-secondary" asp-action="Index">Back</a>
+            </div>
+        </form>
+
+    </div>
+</div>

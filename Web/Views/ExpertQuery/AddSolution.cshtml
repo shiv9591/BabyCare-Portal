@@ -1,0 +1,67 @@
+﻿
+@model Core.QuerySolution
+
+@{
+    ViewData["Title"] = "Add Solution";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Add Query Solution</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <h5 class="mb-3">
+                        Query: @ViewBag.QueryTitle
+                    </h5>
+
+                    <form asp-controller="ExpertQuery"
+                          asp-action="AddSolution"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               asp-for="ExpertQueryID" />
+
+                        <div class="mb-3">
+                            <label asp-for="QuerySolutionDesc"
+                                   class="form-label">
+                                Enter Solution
+                            </label>
+
+                            <textarea asp-for="QuerySolutionDesc"
+                                      class="form-control"
+                                      rows="6"
+                                      placeholder="Write your solution here..."></textarea>
+
+                            <span asp-validation-for="QuerySolutionDesc"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            <i class="bi bi-check-circle"></i>
+                            Submit Solution
+                        </button>
+
+                        <a asp-action="Index"
+                           asp-route-status="New"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,269 @@
+﻿@model Core.Article
+
+@{
+    Layout = "~/Views/Shared/_articleLayout.cshtml";
+    ViewData["Title"] = Model.ArticleTitle;
+}
+
+<style>
+    #expertInfoSection {
+        scroll-margin-top: 80px;
+    }
+
+        #expertInfoSection .card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        #expertInfoSection .card-header {
+            padding: 16px 20px;
+        }
+
+        #expertInfoSection .card-body {
+            padding: 25px;
+        }
+
+    #expertInfoContent p {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+        #expertInfoContent p:last-child {
+            border-bottom: none;
+        }
+
+
+    /*   .article-page {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+            padding: 20px 0 25px;
+            gap: 0;
+        }  */
+
+    /* Sidebar stays sticky only within its parent section */
+    .article-sidebar {
+        position: sticky;
+        top: 20px;
+        align-self: flex-start;
+        width: 260px;
+        flex-shrink: 0;
+        padding: 20px;
+        background: #fff;
+        border-right: 1px solid #eee;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+        .article-sidebar a {
+            display: block;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+
+    .article-content {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 25px 30px;
+    }
+
+    .article-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform .2s ease;
+    }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+    @@media (max-width: 767px) {
+        .article-page {
+            display: block;
+        }
+
+        .article-sidebar {
+            position: relative;
+            top: auto;
+            width: 100%;
+            max-height: 250px;
+            border-right: none;
+            border-bottom: 1px solid #eee;
+        }
+        /*   .article-content {
+                width: 100%;
+                padding: 20px 15px;
+            } */
+    }
+</style>
+<div class="container mt-3">
+
+   
+    <div class="card shadow-sm">
+        @if (!string.IsNullOrEmpty(Model.PhotoPathFile))
+        {
+            <img src="@Url.Content(Model.PhotoPathFile)"
+                 class="card-img-top"
+                 style="max-height:400px; object-fit:cover;"
+                 alt="@Model.ArticleTitle" />
+        }
+
+        <div class="card-body p-4">
+            <h2>@Model.ArticleTitle</h2>
+
+            <p class="text-muted">
+                Category:
+                @(Model.ArticleCategory?.ArticleCategoryName
+                  ?? "Uncategorized")
+            </p>
+
+            <hr />
+
+            <div class="article-content">
+                @Html.Raw(Model.ArticleTitleDesc)
+            </div>
+
+            @if (Model.Expert != null)
+            {
+                <hr />
+                <p>
+                    <strong>Expert:</strong>
+                    @Model.Expert.FirstName @Model.Expert.LastName
+                </p>
+            }
+        </div>
+
+    </div>
+    <div>
+        <a asp-action="Index" class="btn btn-outline-secondary text-primary mb-3">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+
+
+        <a asp-action="Index" class="btn btn-outline-secondary text-primary mb-3">
+            <i class="bi bi-arrow-left"></i> Rate
+        </a>
+
+
+        <div>
+            <button type="button"
+                    class="btn btn-outline-secondary text-primary mb-3"
+                    onclick="showExpertInfo(@Model.ExpertID)">
+                <i class="bi bi-person-circle"></i> Expert Info
+            </button>
+        </div>
+
+    </div>
+
+  
+</div>
+
+<!-- Expert Information Section -->
+<div id="expertInfoSection" class="container mt-4 mb-4" style="display:none;">
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <i class="bi bi-person-circle"></i>
+                Expert Information
+            </h4>
+        </div>
+
+        <div class="card-body">
+            <div id="expertInfoContent">
+                Loading expert information...
+            </div>
+        </div>
+
+        <div >
+          
+@*             <a  asp-controller="ExpertQuery" asp-action="Create"  class="btn btn-outline-secondary text-primary mb-3">
+                <i class="bi bi-arrow-left"></i> Ask Query
+            </a> *@
+
+            <a asp-controller="ExpertQuery"
+               asp-action="Create"
+               @* asp-route-expertId="@Model.ExpertID" *@
+               class="btn btn-outline-secondary text-primary mb-3">
+                <i class="bi bi-question-circle"></i> Ask Query
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    async function showExpertInfo(expertId) {
+
+        const section = document.getElementById('expertInfoSection');
+        const content = document.getElementById('expertInfoContent');
+
+        // Display the section below the article
+        section.style.display = 'block';
+        content.textContent = 'Loading expert information...';
+
+        try {
+            const response = await fetch(
+                '@Url.Action("GetExpertInfo", "Article")' +
+                '?expertId=' + encodeURIComponent(expertId)
+            );
+
+            if (!response.ok) {
+                throw new Error('Unable to load expert information.');
+            }
+
+            const expert = await response.json();
+
+            // Clear existing content
+            content.replaceChildren();
+
+            // Expert details
+            const details = [
+                ['Full Name', expert.name],
+                ['Email Address', expert.email],
+                ['Mobile Number', expert.mobile],
+                ['Address', expert.address],
+                ['About Expert', expert.description]
+            ];
+
+            details.forEach(([label, value]) => {
+
+                const row = document.createElement('p');
+                row.className = 'mb-3';
+
+                const title = document.createElement('strong');
+                title.textContent = label + ': ';
+
+                const valueText = document.createElement('span');
+                valueText.textContent = value ?? 'Not provided';
+
+                row.appendChild(title);
+                row.appendChild(valueText);
+
+                content.appendChild(row);
+            });
+
+            // Scroll to expert information
+            section.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        catch (error) {
+            content.textContent =
+                'Unable to load expert information. Please try again.';
+        }
+    }
+</script>

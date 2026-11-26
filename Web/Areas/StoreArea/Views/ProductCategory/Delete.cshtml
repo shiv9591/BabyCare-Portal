@@ -1,0 +1,83 @@
+﻿@model Core.ProductCategory
+
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+    ViewData["Title"] = "Delete Product Category";
+}
+
+
+
+
+<div class="pagetitle">
+    <h1>Delete Product Category</h1>
+</div>
+
+<section class="section">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                Delete Product Category
+            </h5>
+
+            <div class="alert alert-danger">
+                Are you sure you want to delete this Product Category?
+            </div>
+
+            <dl class="row">
+
+                <dt class="col-sm-3">
+                    Product Category ID
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.ProductCategoryID
+                </dd>
+
+                <dt class="col-sm-3">
+                    Product Category Name
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.ProductCategoryName
+                </dd>
+                <dt class="col-sm-3">
+                    Product Category Desc
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.ProductCategoryDesc
+                </dd>
+
+            </dl>
+
+            <form asp-action="Delete"
+                  method="post">
+
+                <input type="hidden"
+                       asp-for="ProductCategoryID" />
+
+                <button type="submit"
+                        class="btn btn-danger">
+
+                    <i class="bi bi-trash"></i>
+                    Delete
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,42 @@
+﻿@model PaymentGatewayDto
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h2> Payment Gateway Page</h2>
+            <form asp-action="AcceptPayment" asp-controller="Cart">
+                <input type="hidden" name="PaymentMode" value="@ViewBag.PaymentMode" />
+            <table>
+                    <tr>
+                         <th>Card No</th>
+                         <td>
+                                <input asp-for="CardNo" />
+                         </td>
+                    </tr>
+                    <tr>
+                        <th>CVV</th>
+                        <td>
+                            <input asp-for="CCV" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Expiry Date</th>
+                        <td>
+                            <input asp-for="ExpiryDate" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                           <input type="submit" value="Make Payment" class="btn btn-primary" />
+                        </td>
+                    </tr>
+            </table>
+            </form>
+
+        </div>
+    </div>
+</div>

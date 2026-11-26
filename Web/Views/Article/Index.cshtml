@@ -1,0 +1,291 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@model IEnumerable<ArticleDto>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    bool isUserLoggedIn = !string.IsNullOrEmpty(Context.Session.GetString("UserID"));
+
+    ViewData["Title"] = "Articles";
+}
+
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+    </div>
+}
+
+
+<style>
+
+    .article-rating .rating-stars {
+        display: inline-flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 2px;
+    }
+
+        .article-rating .rating-stars input {
+            display: none;
+        }
+
+        .article-rating .rating-stars label {
+            font-size: 22px;
+            color: #ddd;
+            cursor: pointer;
+            margin: 0;
+            position: relative;
+            display: inline-block;
+        }
+
+            .article-rating .rating-stars label::before {
+                content: "★";
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: var(--fill, 0%);
+                overflow: hidden;
+                color: #ffc107;
+                white-space: nowrap;
+            }
+
+    .article-rating .rating-count {
+        font-size: 13px;
+        color: #777;
+        margin-left: 5px;
+    }
+
+    /* Hover effect */
+    .rating-stars label:hover,
+    .rating-stars label:hover ~ label {
+        color: #ffc107;
+    }
+
+    /* Selected stars */
+    .rating-stars input:checked ~ label {
+        color: #ffc107;
+    }
+
+    /* Disabled rating for guests */
+    .rating-stars input:disabled + label {
+        cursor: not-allowed;
+    }
+
+    .article-page {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        padding: 20px 0 25px;
+        gap: 0;
+    }
+
+    /* Sidebar stays sticky only within its parent section */
+    .article-sidebar {
+        position: sticky;
+        top: 20px;
+        align-self: flex-start;
+        width: 260px;
+        flex-shrink: 0;
+        padding: 20px;
+        background: #fff;
+        border-right: 1px solid #eee;
+        max-height: calc(100vh - 40px);
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+        .article-sidebar a {
+            display: block;
+            margin-bottom: 8px;
+            text-decoration: none;
+        }
+
+    .article-content {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 25px 30px;
+    }
+
+    .article-card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform .2s ease;
+    }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .article-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+    @@media (max-width: 767px) {
+        .article-page {
+            display: block;
+        }
+
+        .article-sidebar {
+            position: relative;
+            top: auto;
+            width: 100%;
+            max-height: 250px;
+            border-right: none;
+            border-bottom: 1px solid #eee;
+        }
+
+        .article-content {
+            width: 100%;
+            padding: 20px 15px;
+        }
+    }
+</style>
+
+<div class="article-page">
+
+    <aside class="article-sidebar">
+        <h5 class="text-primary mb-3">
+            <i class="fas fa-list me-2"></i>
+            Article Categories
+        </h5>
+
+        @await Component.InvokeAsync("ArticleCategoryVC")
+    </aside>
+
+    <main class="article-content">
+
+        <h3 class="mb-4">Articles</h3>
+
+        <div class="row">
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var article in Model)
+                {
+                    <div class="col-md-6 col-xl-4 mb-4">
+                        <div class="card article-card h-100 shadow-sm">
+
+                            @if (!string.IsNullOrEmpty(article.PhotoPathFile))
+                            {
+                                <img src="@Url.Content(article.PhotoPathFile)"
+                                     class="card-img-top"
+                                     style="width:100%; height:200px; object-fit:cover;"
+                                     alt="@article.ArticleTitle" />
+                            }
+
+                            <div class="card-body d-flex flex-column">
+
+                                <h5 class="card-title">
+                                    @article.ArticleTitle
+                                </h5>
+
+                                <p class="text-primary small mb-2">
+                                    <i class="fas fa-folder me-1"></i>
+                                    @(article.ArticleCategoryName ?? "Uncategorized")
+                                </p>
+
+                                <p class="card-text">
+                                    @{
+                                        var description =
+                                            article.ArticleTitleDesc ?? "";
+
+                                        var plainText =
+                                            System.Text.RegularExpressions.Regex
+                                                .Replace(description, "<.*?>", "");
+
+                                        var preview = plainText.Length > 120
+                                            ? plainText.Substring(0, 120) + "..."
+                                            : plainText;
+                                    }
+                                    @preview
+                                </p>
+
+                                @*  Article Reting *@
+                               
+                                <div class="article-rating mt-2 mb-2">
+                                    <div class="rating-stars">
+
+                                        @for (int i = 5; i >= 1; i--)
+                                        {
+                                            <input type="radio"
+                                                   name="rating-@article.ArticleID"
+                                                   value="@i"
+                                                   id="star-@i-@article.ArticleID"
+                                                   onclick="submitArticleRating(event, @article.ArticleID, @i)" />
+
+                                            <label for="star-@i-@article.ArticleID"
+                                                   title="@i stars"
+                                                   style="--fill: @(Math.Max(0, Math.Min(1, article.AverageRating - (i - 1))) * 100)%;">
+                                                ★
+                                            </label>
+                                        }
+
+                                        <span class="rating-count">
+                                            (@article.RatingCount)
+                                        </span>
+
+                                    </div>
+                                </div>
+                                
+
+                                <a asp-controller="Article"
+                                   asp-action="Details"
+                                   asp-route-id="@article.ArticleID"
+                                   class="btn btn-primary mt-auto">
+                                    View Article
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        No articles found in this category.
+                    </div>
+                </div>
+            }
+        </div>
+
+    </main>
+</div>
+
+
+<script>
+    var isUserLoggedIn = @Json.Serialize(isUserLoggedIn);
+
+    function submitArticleRating(event, articleId, rating) {
+
+        event.preventDefault();
+
+        if (!isUserLoggedIn) {
+
+            var returnUrl =
+                '/Article/Rate?articleId=' + articleId +
+                '&rating=' + rating;
+
+            window.location.href =
+                '@Url.Action("SignIn", "ManageUser", new { area = "" })'
+                + '?returnUrl=' + encodeURIComponent(returnUrl);
+
+            return;
+        }
+
+        window.location.href =
+            '/Article/Rate?articleId=' + articleId +
+            '&rating=' + rating;
+    }
+</script>

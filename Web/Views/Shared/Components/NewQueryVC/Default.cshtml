@@ -1,0 +1,71 @@
+﻿ @model IEnumerable<ExpertQuery>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">New Queries</h5>
+    </div>
+
+    <div class="card-body">
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info mb-0">
+                No new queries available.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Query ID</th>
+                            <th>Query Title</th>
+                            <th>Description</th>
+                            <th>User</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ExpertQueryID</td>
+                                <td>@item.QueryTitle</td>
+                                <td>@item.QueryDescription</td>
+                                <td>@item.Users?.FirstName</td>
+
+                              
+                                @*  <td>
+                                    <a asp-area=""
+                                       asp-controller="ExpertQuery"
+                                       asp-action="Solve"
+                                     //  asp-route-id="@item.ExpertQueryID"
+                                       class="btn btn-success btn-sm">
+                                        Solve
+                                    </a>
+                                </td> 
+                                *@
+                                <td>
+                                    <a asp-area="ExpertArea"
+                                        asp-controller="ExpertHome"
+                                       asp-action="Solution"
+                                       asp-route-id="@item.ExpertQueryID"
+                                       class="btn btn-primary">
+                                        Give Solution
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+
+    </div>
+</div>
+
+ 

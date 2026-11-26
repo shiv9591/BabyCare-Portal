@@ -1,0 +1,77 @@
+﻿@model Core.ProductCategory
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+    ViewData["Title"] = "Edit Product Category";
+}
+
+
+
+<div class="pagetitle">
+    <h1>Edit Product Category</h1>
+</div>
+
+<section class="section">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                Edit Product Category
+            </h5>
+
+            <form asp-action="Edit"
+                  method="post">
+
+                <input type="hidden"
+                       asp-for="ProductCategoryID" />
+
+                <div class="mb-3">
+
+                    <label asp-for="ProductCategoryName"
+                           class="form-label">
+                        Product Category Name
+                    </label>
+
+                    <input asp-for="ProductCategoryName"
+                           class="form-control" />
+
+                    <span asp-validation-for="ProductCategoryName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+                <div class="mb-3">
+
+                    <label asp-for="ProductCategoryDesc"
+                           class="form-label">
+                        Product Category Desc
+                    </label>
+
+                    <input asp-for="ProductCategoryDesc"
+                           class="form-control" />
+
+                    <span asp-validation-for="ProductCategoryDesc"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-save"></i>
+                    Update
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary"> Back </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

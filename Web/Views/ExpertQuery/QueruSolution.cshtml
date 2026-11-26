@@ -1,0 +1,87 @@
+﻿@model Core.ExpertQuery
+
+@{
+    ViewData["Title"] = "Selected Query Solution";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Selected Query Details</h4>
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="text-primary">Query Information</h5>
+
+            <table class="table table-bordered">
+                <tr>
+                    <th>Query ID</th>
+                    <td>@Model.ExpertQueryID</td>
+                </tr>
+                <tr>
+                    <th>Query Title</th>
+                    <td>@Model.QueryTitle</td>
+                </tr>
+                <tr>
+                    <th>Query Description</th>
+                    <td>@Model.QueryDescription</td>
+                </tr>
+             
+                <tr>
+                    <th>User Name</th>
+                    <td>@Model.Users?.FirstName</td>
+                </tr>
+            </table>
+
+            <h5 class="text-success mt-4">Expert Solution</h5>
+
+            @if (Model.QuerySolutions != null &&
+                 Model.QuerySolutions.Any(s =>
+                     !string.IsNullOrWhiteSpace(s.QuerySolutionDesc)))
+            {
+                @foreach (var sol in Model.QuerySolutions.Where(s =>
+                    !string.IsNullOrWhiteSpace(s.QuerySolutionDesc)))
+                {
+                    <div class="card border-success mb-3">
+
+                        <div class="card-header bg-success text-white">
+                            Solution Details
+                        </div>
+
+                        <div class="card-body">
+
+                            <p><b>Solution ID:</b> @sol.QuerySolutionID</p>
+
+                            <p><b>Query ID:</b> @sol.ExpertQueryID</p>
+
+                            <p><b>Expert ID:</b> @sol.Expert.FirstName</p>
+
+                            <p>
+                                <b>Solution:</b>
+                                @sol.QuerySolutionDesc
+                            </p>
+
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    Expert has not provided a solution yet.
+                </div>
+            }
+
+            <a asp-controller="ExpertQuery"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Back to My Queries
+            </a>
+
+        </div>
+    </div>
+</div>

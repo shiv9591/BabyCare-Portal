@@ -1,0 +1,238 @@
+﻿<aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+        <!-- Dashboard -->
+
+        <li class="nav-item">
+
+            <a class="nav-link"
+               asp-area="ExpertArea"
+               asp-controller="ExpertHome"
+               asp-action="Index">
+
+                <i class="bi bi-grid"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+        </li>
+
+        <!-- Profile -->
+
+        <li class="nav-item">
+
+            <a class="nav-link"
+               asp-area="ExpertArea"
+               asp-controller="ExpertHome"
+               asp-action="MyProfile">
+
+                <i class="bi bi-person"></i>
+
+                <span>
+                    My Profile
+                </span>
+
+            </a>
+
+        </li>
+      @*   <li class="nav-item">
+
+            <a class="nav-link"
+               asp-area=""
+               asp-controller="ManageExpert"
+               asp-action="Index">
+
+                <i class="bi bi-person"></i>
+
+                <span>
+                    Experts List
+                </span>
+
+            </a>
+
+        </li> *@
+
+        <!-- Queries -->
+
+        <li class="nav-item">
+
+            <a class="nav-link"
+               asp-area="ExpertArea"
+               asp-controller="ExpertHome"
+               asp-action="Query">
+
+                <i class="bi bi-question-circle"></i>
+
+                <span>
+                    Queries
+                </span>
+
+                <i class="bi bi-chevron-down ms-auto"></i>
+
+            </a>
+
+            <ul id="query-nav"
+                class="nav-content collapse"
+                data-bs-parent="#sidebar-nav">
+
+                <li>
+
+                    <a href="#">
+
+                        <i class="bi bi-circle"></i>
+
+                        <span>
+                            New Queries
+                        </span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="#">
+
+                        <i class="bi bi-circle"></i>
+
+                        <span>
+                            My Solutions
+                        </span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </li>
+
+        <!-- Articles -->
+
+        <li class="nav-item">
+
+            <a class="nav-link collapsed"
+               data-bs-target="#article-nav"
+               data-bs-toggle="collapse"
+               href="#">
+
+                <i class="bi bi-file-text"></i>
+
+                <span>
+                    Articles
+                </span>
+
+                <i class="bi bi-chevron-down ms-auto"></i>
+
+            </a>
+
+            <ul id="article-nav"
+                class="nav-content collapse"
+                data-bs-parent="#sidebar-nav">
+
+                <li>
+
+                    <a asp-action="Index" asp-controller="ExpertHome" asp-area="ExpertArea">
+                        <span>
+                            My Articles
+                        </span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a asp-action="Create" asp-controller="Article" asp-area="ExpertArea">
+
+                        <span>
+                            Add Article
+                        </span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </li>
+
+        <!-- Consultations -->
+
+        <li class="nav-item">
+
+            <a class="nav-link collapsed"
+               href="#">
+
+                <i class="bi bi-chat-dots"></i>
+
+                <span>
+                    Consultations
+                </span>
+
+            </a>
+
+        </li>
+
+        <!-- Reports -->
+
+        <li class="nav-item">
+
+            <a class="nav-link collapsed"
+               href="#">
+
+                <i class="bi bi-bar-chart"></i>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+        </li>
+@* 
+        <!-- Change Password -->
+
+        <li class="nav-item">
+
+            <a class="nav-link collapsed"
+               asp-area="ExpertArea"
+               asp-controller="ExpertHome"
+               asp-action="ChangePassword">
+
+                <i class="bi bi-key"></i>
+
+                <span>
+                    Change Password
+                </span>
+
+            </a>
+
+        </li>
+
+        <!-- Logout -->
+
+        <li class="nav-item">
+
+            <a class="nav-link collapsed"
+               asp-area="ExpertArea"
+               asp-controller="ExpertHome"
+               asp-action="LogOut">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                <span>
+                    Logout
+                </span>
+
+            </a>
+
+        </li> *@
+
+    </ul>
+
+</aside>

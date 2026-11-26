@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Core.QuerySolution>
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Solved Queries</h5>
+    </div>
+
+    <div class="card-body">
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="alert alert-info">
+                No solved queries available.
+            </div>
+        }
+        else
+        {
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Solution ID</th>
+                        <th>Query Title</th>
+                        <th>Solution</th>
+                        <th>Expert Name</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.QuerySolutionID</td>
+                            <td>@item.ExpertQuery?.QueryTitle</td>
+                            <td>@item.QuerySolutionDesc</td>
+                            <td>@item.Expert?.FirstName</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        }
+
+    </div>
+</div>

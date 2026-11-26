@@ -1,0 +1,79 @@
+﻿@model Core.City
+@{
+    Layout = "~/Areas/AdminArea/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add City";
+}
+
+
+<div class="pagetitle">
+    <h1>Add City</h1>
+</div>
+
+<section class="section">
+    <div class="card">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                City Details
+            </h5>
+
+            <form asp-action="Create"
+                  method="post">
+
+                <div class="mb-3">
+                    <label asp-for="StateID"
+                           class="form-label">
+                        State Name
+                    </label>
+                    <select asp-for="StateID"
+                            asp-items="ViewBag.States"
+                            class="form-select">
+                        <option value="">
+                            -- Select State --
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="CityID"
+                          class="text-danger">
+                    </span>
+
+                    <label asp-for="CityName"
+                           class="form-label">
+                        City Name
+                    </label>
+
+                    <input asp-for="CityName"
+                           class="form-control"
+                           placeholder="Enter City Name" />
+
+                    <span asp-validation-for="CityName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="bi bi-save"></i>
+                    Save
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+

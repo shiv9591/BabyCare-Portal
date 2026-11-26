@@ -1,0 +1,76 @@
+﻿@model Core.State
+
+@{
+    Layout = "~/Areas/AdminArea/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Delete State";
+}
+
+
+
+
+<div class="pagetitle">
+    <h1>Delete State</h1>
+</div>
+
+<section class="section">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                Delete State
+            </h5>
+
+            <div class="alert alert-danger">
+                Are you sure you want to delete this State?
+            </div>
+
+            <dl class="row">
+
+                <dt class="col-sm-3">
+                    State ID
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.StateID
+                </dd>
+
+                <dt class="col-sm-3">
+                    State Name
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.StateName
+                </dd>
+
+            </dl>
+
+            <form asp-action="Delete"
+                  method="post">
+
+                <input type="hidden"
+                       asp-for="StateID" />
+
+                <button type="submit"
+                        class="btn btn-danger">
+
+                    <i class="bi bi-trash"></i>
+                    Delete
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

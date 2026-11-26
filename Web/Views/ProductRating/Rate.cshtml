@@ -1,0 +1,52 @@
+﻿@model Core.ProductRating
+@using Shared
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Rate Product";
+}
+
+<div class="container mt-5">
+    <div class="card shadow mx-auto" style="max-width: 600px;">
+        <div class="card-header text-center">
+            <h4>Rate This Product</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-controller="ProductRating"
+                  asp-action="SaveRating"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="ProductID" />
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label">
+                        Select Rating
+                    </label>
+
+                    <select asp-for="Rating"
+                            asp-items="Html.GetEnumSelectList<RatingEnum>()"
+                            class="form-select">
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ProductDesc" class="form-label">
+                        Feedback
+                    </label>
+
+                    <textarea asp-for="ProductDesc"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Write your feedback..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Submit Rating
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+﻿@* @model IEnumerable<Core.ArticleCategory>
+
+@{
+    var selectedid = Context.Request.Query["ArticleCategoryID"].ToString();
+}
+<div class="list-group">
+
+    <a asp-area=""
+    asp-controller="Article"
+    asp-action="Index"
+    class="list-group-item list-group-item-action @(string.IsNullOrEmpty(selectedid)?"active":"")">All Articles</a>
+
+    @foreach(var category in Model)
+    {
+        <a asp-area=""
+           asp-controller="Article"
+           asp-action="Index"
+           asp-route-ArticleCategoryID="@category.ArticleCategoryID"
+           class="list-group-item list-group-item-action @(selectedid==category.ArticleCategoryID.ToString() ? "active" : "")">
+        
+           @category.ArticleCategoryName
+       </a>
+
+        
+    }
+</div> *@
+
+
+@model IEnumerable<Core.ArticleCategory>
+
+<div class="list-group">
+    <a asp-controller="Article"
+       asp-action="Index"
+       class="list-group-item list-group-item-action">
+        All Articles
+    </a>
+
+    @foreach (var category in Model)
+    {
+        <a asp-controller="Article"
+           asp-action="Index"
+           asp-route-categoryid="@category.ArticleCategoryID"
+           class="list-group-item list-group-item-action">
+            @category.ArticleCategoryName
+        </a>
+    }
+</div>

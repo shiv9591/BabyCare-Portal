@@ -1,0 +1,58 @@
+﻿
+@model Core.ArticleRating
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Rate Article";
+}
+
+<div class="container mt-5">
+    <div class="card shadow mx-auto" style="max-width: 600px;">
+        <div class="card-header text-center">
+            <h4>Rate Article</h4>
+            <p class="mb-0">@ViewBag.ArticleTitle</p>
+        </div>
+
+        <div class="card-body">
+            <form asp-controller="ArticleReting"
+                  asp-action="SaveRating"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="ArticleID" />
+
+                <div class="mb-3">
+                    <label asp-for="Rating" class="form-label">
+                        Select Rating
+                    </label>
+
+                    <select asp-for="Rating" class="form-select">
+                        <option value="1">Poor ★</option>
+                        <option value="2">OK ★★</option>
+                        <option value="3">Good ★★★</option>
+                        <option value="4">Better ★★★★</option>
+                        <option value="5">Best ★★★★★</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="FeedBack" class="form-label">
+                        Your Feedback
+                    </label>
+
+                    <textarea asp-for="FeedBack"
+                              class="form-control"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Write your feedback..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Submit Rating
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

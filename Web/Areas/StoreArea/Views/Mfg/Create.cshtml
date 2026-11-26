@@ -1,0 +1,132 @@
+﻿@model Core.Mfg
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+    ViewData["Title"] = "Add Product Category";
+}
+
+
+
+<div class="pagetitle">
+    <h1>Add Mfg</h1>
+</div>
+
+<div>
+    @TempData["IsSuccess"]
+</div>
+
+<section class="section">
+    <div class="card">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                Mfg Details
+            </h5>
+
+            <form asp-action="Create"
+                  method="post">
+
+                <div class="mb-3">
+
+                    <label asp-for="MfgName"
+                           class="form-label">
+                        Mfg Name
+                    </label>
+
+                    <input asp-for="MfgName"
+                           class="form-control"
+                           placeholder="EnterMfg Name" />
+
+                    <span asp-validation-for="MfgName"
+                          class="text-danger">
+                    </span>
+                </div>
+
+                <div class="mb-3">
+
+                    <label asp-for="Address"
+                           class="form-label">
+                       Address
+                    </label>
+
+                    <input asp-for="Address"
+                           class="form-control"
+                           placeholder="Enter Address" />
+
+                    <span asp-validation-for="Address"
+                          class="text-danger">
+                    </span>
+
+                </div>
+                <div class="mb-3">
+
+                    <label asp-for="EmailID"
+                           class="form-label">
+                        Email Id
+                    </label>
+
+                    <input asp-for="EmailID"
+                           class="form-control"
+                           placeholder="Enter Email Id" />
+
+                    <span asp-validation-for="EmailID"
+                          class="text-danger">
+                    </span>
+
+                </div>
+                <div class="mb-3">
+
+                    <label asp-for="MobileNo"
+                           class="form-label">
+                        Mobile No
+                    </label>
+
+                    <input asp-for="MobileNo"
+                           class="form-control"
+                           placeholder="Enter Mobile No" />
+
+                    <span asp-validation-for="MobileNo"
+                          class="text-danger">
+                    </span>
+
+                </div>
+                <div class="mb-3">
+
+                    <label asp-for="ContactPersonName"
+                           class="form-label">
+                        Contact Person Name
+                    </label>
+
+                    <input asp-for="ContactPersonName"
+                           class="form-control"
+                           placeholder="Enter Contact Person Name" />
+
+                    <span asp-validation-for="ContactPersonName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    <i class="bi bi-save"></i>
+                    Save
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+

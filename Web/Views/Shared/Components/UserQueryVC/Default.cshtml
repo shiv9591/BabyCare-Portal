@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Core.ExpertQuery>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Sr.No</th>
+            <th>Query Title</th>
+            <th>Query Description</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @{
+            int i = 1;
+        }
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@i</td>
+                <td>@item.QueryTitle</td>
+                <td>@item.QueryDescription</td>
+                <td>
+                    <a asp-controller="ExpertQuery"
+                       asp-action="QueruSolution"
+                       asp-route-id="@item.ExpertQueryID"
+                       class="btn btn-success btn-sm">
+                        View Solution
+                    </a>
+                </td>
+            </tr>
+
+            i++;
+        }
+
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="4">No queries found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

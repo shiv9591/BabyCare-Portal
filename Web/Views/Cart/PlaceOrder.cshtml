@@ -1,0 +1,14 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="alert alert-success" style="white-space: pre-line;">
+            @ViewBag.Message
+        
+            <a asp-action="GetProducts" asp-controller="Home" class="btn btn-success">Get to Shopping</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,44 @@
+﻿@model IEnumerable<ProductOrder>
+
+<table class="table table-bordered border-primary">
+
+    <h2>Dispatch Order</h2>
+    <thead>
+        <tr>
+
+            <th scope="col">Order ID</th>
+            <th scope="col">Order Date</th>
+            <th scope="col">User Name</th>
+            <th scope="col">Is Paid</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var temp in Model)
+        {
+            <tr>
+                <td>@temp.ProductOrderID</td>
+                <td>@temp.OrderDate</td>
+                <td>@temp.Users.FirstName</td>
+                @if (temp.IsPaid)
+                {
+                    <td class="text-success">Paid</td>
+                }
+                else
+                {
+                    <td class="text-danger">Not Paid</td>
+                }
+                <td>
+                    <a asp-area="StoreArea"
+                       asp-controller="Orders"
+                       asp-action="DispatchDetails"
+                       asp-route-orderid="@temp.ProductOrderID"
+                       class="btn btn-primary">
+                       Details
+                    </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>

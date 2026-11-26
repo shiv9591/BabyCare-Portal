@@ -1,0 +1,118 @@
+﻿@model IEnumerable<Infra.Dto.StoreReportDto>
+
+@{
+    ViewData["Title"] = "Store Wise Report";
+    Layout = "~/Areas/AdminArea/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="pagetitle">
+    <h1>Store Wise Selling Report</h1>
+
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Admin</li>
+            <li class="breadcrumb-item active">Store Report</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card shadow">
+    <div class="card-body p-4">
+
+        <h5 class="card-title">Search Store Report</h5>
+
+        <form asp-area="AdminArea"
+              asp-controller="Report"
+              asp-action="StoreReport"
+              method="post">
+
+            <div class="row align-items-end">
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">From Date</label>
+
+                    <input type="date"
+                           name="FromDate"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">To Date</label>
+
+                    <input type="date"
+                           name="ToDate"
+                           class="form-control"
+                           required />
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <button type="submit"
+                            class="btn btn-primary">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <hr />
+
+        <h5 class="card-title">Store Selling Details</h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-primary">
+                    <tr>
+                        <th>Sr.No</th>
+                        <th>Store Name</th>
+                        <th>Selling Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.SrNo</td>
+
+                                <td>@item.StoreName</td>
+
+                                <td class="text-success fw-bold">
+                                    ₹ @item.SellingAmount.ToString("N2")
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3"
+                                class="text-center text-danger">
+                                No selling records found.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>

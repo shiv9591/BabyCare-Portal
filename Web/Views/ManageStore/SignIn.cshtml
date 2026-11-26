@@ -1,0 +1,189 @@
+﻿
+@model LoginDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Store Admin Login</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Nunito:300,400,600,700|Poppins:300,400,500,600,700" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link href="~/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="~/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+    <link href="~/assets/css/style.css" rel="stylesheet">
+
+    <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                background: #f6f9ff;
+            }
+
+            .login-wrapper {
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+            }
+
+            .login-container {
+                width: 100%;
+                max-width: 430px;
+            }
+
+            .logo {
+                text-decoration: none;
+                color: #012970;
+                font-size: 26px;
+                font-weight: 700;
+            }
+
+                .logo img {
+                    max-height: 40px;
+                    margin-right: 8px;
+                }
+
+            .login-card {
+                border: 0;
+                border-radius: 10px;
+                box-shadow: 0 0 30px rgba(1, 41, 112, 0.10);
+            }
+
+                .login-card .card-body {
+                    padding: 30px;
+                }
+
+            .form-control {
+                padding: 10px;
+            }
+
+            .btn-primary {
+                padding: 10px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-wrapper">
+
+        <div class="login-container">
+
+            <!-- Logo -->
+            <div class="text-center mb-4">
+                <a href="#" class="logo d-inline-flex align-items-center">
+                    <img src="~/assets/img/logo.png" alt="Logo">
+                    <span>Store Admin</span>
+                </a>
+            </div>
+
+            <!-- Login Card -->
+            <div class="card login-card">
+
+                <div class="card-body">
+
+                    <div class="pt-2 pb-3">
+                        <h5 class="card-title text-center fs-4">
+                            Login to Your Account
+                        </h5>
+
+                        <p class="text-center small">
+                            Enter your email and password to login
+                        </p>
+                    </div>
+
+                    <form asp-controller="ManageStore"
+                          asp-action="SignIn"
+                          asp-area=""
+                          method="post">
+
+                      
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label asp-for="EmailID" class="form-label">
+                                Email ID
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+
+                                <input asp-for="EmailID"
+                                       type="email"
+                                       class="form-control"
+                                       placeholder="Enter Email" />
+                            </div>
+
+                            <span asp-validation-for="EmailID"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-lock"></i>
+                                </span>
+
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control"
+                                       placeholder="Enter Password" />
+                            </div>
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger small">
+                            </span>
+                        </div>
+
+                        <!-- Login Button -->
+                        <div class="d-grid">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="bi bi-box-arrow-in-right me-1"></i>
+                                Login
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <p class="text-center text-muted small mt-4">
+                &copy; @DateTime.Now.Year BabyCarePortal
+            </p>
+
+        </div>
+
+    </main>
+
+    <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/js/main.js"></script>
+
+</body>
+</html>

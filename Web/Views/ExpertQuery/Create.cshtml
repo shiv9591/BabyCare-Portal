@@ -1,0 +1,70 @@
+﻿
+@model Core.ExpertQuery
+
+@{
+    ViewData["Title"] = "Ask Query";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Ask a Query</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-controller="ExpertQuery"
+                          asp-action="Create"
+                          method="post">
+
+                     
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="QueryTitle"
+                                   class="form-label">Query Title</label>
+
+                            <input asp-for="QueryTitle"
+                                   class="form-control"
+                                   placeholder="Enter query title" />
+
+                            <span asp-validation-for="QueryTitle"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="QueryDescription"
+                                   class="form-label">Query Description</label>
+
+                            <textarea asp-for="QueryDescription"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Describe your query"></textarea>
+
+                            <span asp-validation-for="QueryDescription"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-send"></i> Submit Query
+                        </button>
+
+                        <a asp-controller="ExpertQuery"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,146 @@
+﻿@* @model IEnumerable<Core.QuerySolution>
+@{
+    ViewData["Title"] = "My Expert Queries";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">My Expert Queries</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Solution" asp-controller="ExpertQuery" method="Post">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>QuerySolutionID</th>
+                        <th>ExpertQueryID</th>
+                        <th>QuerySolutionDesc</th>
+                        <th>ExpertID</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @*      @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.QuerySolutionID</td>
+                                <td>@item.ExpertQueryID</td>
+                                <td>
+                                    <form>
+
+</form>
+                                </td>
+                                <td>@item.Expert.FirstName</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                No Solution Records Found.
+                            </td>
+                        </tr>
+                    }
+
+                    @foreach(var temp in Model)
+                            {
+                            <tr>
+                                <td>@temp.QuerySolutionID</td>
+                                <td>@temp.ExpertQuery.QueryTitle</td>
+                                <td>
+                                    <form>
+                                        <div>
+                                            <textarea placeholder="Give Solution"></textarea>
+                                        </div>
+                                    </form>
+                                </td>
+                                <td>@temp.Expert.FirstName</td>
+                            </tr>
+                            }
+
+                </tbody>
+
+            </table>
+            <input type="submit" value="Save" />
+            </form>
+        </div>
+    </div>
+</div> *@
+
+
+
+
+@model Core.ExpertQuery
+
+@{
+    ViewData["Title"] = "Give Solution";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["Message"]
+        </div>
+    }
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4>Selected User Query</h4>
+        </div>
+
+        <div class="card-body">
+
+            <h5>@Model.QueryTitle</h5>
+
+            <p>@Model.QueryDescription</p>
+
+            <p>
+                <b>User:</b>
+                @Model.Users?.FirstName
+            </p>
+
+            <hr />
+
+            <form asp-controller="ExpertQuery"
+                  asp-action="Solution"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="ExpertQueryID"
+                       value="@Model.ExpertQueryID" />
+
+                <div class="mb-3">
+                    <label>Give Solution</label>
+
+                    <textarea name="QuerySolutionDesc"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter solution here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Solution
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>

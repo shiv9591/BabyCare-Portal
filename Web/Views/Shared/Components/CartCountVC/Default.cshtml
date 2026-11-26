@@ -1,0 +1,10 @@
+﻿@model int
+
+<div class="cart-count-box">
+    <i class="fas fa-shopping-cart"></i>
+    <span>Cart</span>
+
+    <span >
+        <a class="badge bg-warning" style="font:20px;padding:4px;margin:4px" asp-action="GetCart" asp-controller="Cart">Cart(@Model)</a>
+    </span>
+</div>

@@ -1,0 +1,83 @@
+﻿@model Core.Article
+
+@{
+    Layout = "~/Views/Shared/_ELayout.cshtml";
+}
+<div class="container mt-4">
+    <h2>Create Article</h2>
+
+    <form asp-area="ExpertArea"
+          asp-controller="Article"
+          asp-action="Edit"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+             <div>
+                 <input type="hidden" asp-for="ArticleID"/>
+             </div>
+
+        <div class="mb-3">
+            <label asp-for="ArticleTitle"></label>
+            <input asp-for="ArticleTitle" class="form-control" />
+           
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ArticleTitleDesc"></label>
+            <textarea asp-for="ArticleTitleDesc" class="form-control"></textarea>
+          
+        </div>
+
+         <div class="mb-3">
+            <label>Photo</label>
+            @if (!string.IsNullOrEmpty(Model.PhotoPathFile))
+            {
+                <div class="mb-2">
+                    <img src="@Url.Content(Model.PhotoPathFile)"
+                         width="150"
+                         height="120"
+                         style="object-fit:cover;border-radius:10px;" />
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No photo available.</p>
+            }
+            <input type="file" name="PhotoFile"
+                   class="form-control" accept="image/*" />
+        </div> 
+
+
+       @*  <div class="mb-3">
+            <label class="form-label">Choose New Photo (Optional)</label>
+            <input type="file"
+                   name="PhotoFile"
+                   class="form-control"
+                   accept="image/*" />
+        </div> *@
+
+        <div class="mb-3">
+            <label asp-for="ArticleCategoryID">Article Category</label>
+            <select asp-for="ArticleCategoryID"
+                    asp-items="ViewBag.ArticleCategoryID"
+                    class="form-select">
+                <option value="">-- Select Category --</option>
+            </select>
+        </div>
+
+    
+     
+        <button type="submit" class="btn btn-success">Submit</button>
+
+        <a asp-area="ExpertArea"
+           asp-controller="ExpertHome"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back
+        </a>
+    </form>
+</div>
+
+

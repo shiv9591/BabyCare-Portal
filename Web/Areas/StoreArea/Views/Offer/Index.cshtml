@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Offer>
+@*
+    @{
+    Layout = "~/Views/Shared/_StoreLayout.cshtml";
+}
+*@
+<div class="card">
+    <div class="card-header">
+        <h2> Offer List</h2>
+    </div>
+    <div class="card-body">
+        <a class="btn btn-success" asp-action="Create"> New </a>
+        <hr />
+        <div class="text-warning">
+            @TempData["Message"]
+        </div>
+        <hr />
+        <table class="table table-bordered border-primary">
+            <thead>
+                <tr>
+                    <th >Offer ID</th>
+                    <th >Offer Title</th>
+                    <th>Offer Percentage</th>
+                    <th >Product ID </th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+               
+                @foreach (var temp in Model)
+                {
+                    <tr>
+                        <td>@temp.OfferID</td>
+                        <td>@temp.OfferTitle</td>
+                        <td>@temp.OfferPercentage</td>
+                        <td>@temp.ProductID</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@temp.OfferID" class="btn btn-primary"> Edit </a>
+                            <a asp-action="Delete" asp-route-id="@temp.OfferID" class="btn btn-danger"> Delete </a>
+                        </td>
+                    </tr>
+                    
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+</div>

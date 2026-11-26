@@ -1,0 +1,106 @@
+﻿@model IEnumerable<Core.ExpertQuery>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Sr.No</th>
+                <th>Query Title</th>
+                <th>Query Description</th>
+                <th>Solution</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @{
+                int i = 1;
+            }
+
+            @foreach (var item in Model)
+            {
+                var solutions = item.QuerySolutions?
+                    .Where(s => !string.IsNullOrWhiteSpace(s.QuerySolutionDesc))
+                    .ToList();
+
+                <tr>
+                    <td>@i</td>
+
+                    <td>
+                        @item.QueryTitle
+                    </td>
+
+                    <td>
+                        @item.QueryDescription
+                    </td>
+
+                    <td>
+
+                        @if (solutions != null && solutions.Any())
+                        {
+                            <button class="btn btn-success btn-sm"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#solution_@item.ExpertQueryID">
+
+                                Solution
+                            </button>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        }
+
+                    </td>
+                </tr>
+
+                @if (solutions != null && solutions.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="p-0">
+
+                            <div class="collapse"
+                                 id="solution_@item.ExpertQueryID">
+
+                                <div class="card card-body bg-light">
+
+                                    <h6 class="text-success">
+                                        Expert Solution
+                                    </h6>
+
+                                    @foreach (var sol in solutions)
+                                    {
+                                        <p class="mb-2">
+                                            @sol.QuerySolutionDesc
+                                        </p>
+                                    }
+
+                                </div>
+
+                            </div>
+
+                        </td>
+                    </tr>
+                }
+
+                i++;
+            }
+
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-danger">
+                        No Queries Found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

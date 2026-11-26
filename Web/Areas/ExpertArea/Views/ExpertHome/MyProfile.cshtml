@@ -1,0 +1,145 @@
+﻿@model Core.Expert
+
+@{
+    Layout = "~/Views/Shared/_ELayout.cshtml";
+    ViewData["Title"] = "My Profile";
+}
+
+<style>
+    .profile-page {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .profile-container {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .profile-card {
+        width: 100%;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="pagetitle">
+    <h1>My Profile</h1>
+
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">Expert</li>
+            <li class="breadcrumb-item active">My Profile</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section dashboard profile-page">
+    <div class="profile-container">
+
+        <div class="card profile-card">
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Welcome, @Model.FirstName @Model.LastName
+                </h5>
+
+                <hr />
+
+                <h5 class="card-title">Profile Details</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Expert ID:</strong> @Model.ExpertID
+                    </div>
+                    
+                   
+                        <div class="text-center mb-4">
+                            @if (!string.IsNullOrEmpty(Model.Expertphoto))
+                            {
+                                <img src="@Url.Content(Model.Expertphoto)"
+                                     class="rounded-circle shadow"
+                                     style="width:150px;height:150px;object-fit:cover;"
+                                     alt="Expert Profile Photo" />
+                            }
+                            else
+                            {
+                                <img src="~/assets/img/profile-img.jpg"
+                                     class="rounded-circle shadow"
+                                     style="width:150px;height:150px;object-fit:cover;"
+                                     alt="Default Profile Photo" />
+                            }
+                        </div>
+                
+                    <div class="col-md-6 mb-3">
+                        <strong>First Name:</strong> @Model.FirstName
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Last Name:</strong> @Model.LastName
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Email:</strong> @Model.EmailID
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Mobile:</strong> @Model.MobileNo
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Address:</strong> @Model.Address
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <strong>Profile Description:</strong>
+                        <p class="mt-2">@Model.ProfileDescription</p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Status:</strong>
+
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-area=""
+                       asp-controller="ManageExpert"
+                       asp-action="Edit"
+                       asp-route-id="@Model.ExpertID"
+                       class="btn btn-primary">
+                        <i class="bi bi-pencil"></i> Edit Profile
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="ManageExpert"
+                       asp-action="Delete"
+                       asp-route-id="@Model.ExpertID"
+                       class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Delete Account
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="ManageExpert"
+                       asp-action="Logout"
+                       class="btn btn-secondary">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>

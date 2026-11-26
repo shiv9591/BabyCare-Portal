@@ -1,0 +1,83 @@
+﻿@model Core.ProductCategory
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+    ViewData["Title"] = "Add Product Category";
+}
+
+
+
+<div class="pagetitle">
+    <h1>Add Product Category</h1>
+</div>
+
+    <div>
+    @TempData["IsSuccess"]
+    </div>
+
+<section class="section">
+    <div class="card">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                Product Category Details
+            </h5>
+
+            <form asp-action="Create"
+                  method="post">
+
+                <div class="mb-3">
+
+                    <label asp-for="ProductCategoryName"
+                           class="form-label">
+                        Product Category Name
+                    </label>
+
+                    <input asp-for="ProductCategoryName"
+                           class="form-control"
+                           placeholder="Enter Product Category Name" />
+
+                    <span asp-validation-for="ProductCategoryName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+                <div class="mb-3">
+
+                    <label asp-for="ProductCategoryDesc"
+                           class="form-label">
+                        Product Category Desc
+                    </label>
+
+                    <input asp-for="ProductCategoryDesc"
+                           class="form-control"
+                           placeholder="Enter Product Category Desc" />
+
+                    <span asp-validation-for="ProductCategoryDesc"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <button type="submit" 
+                        class="btn btn-primary">
+                    <i class="bi bi-save"></i>
+                    Save
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+

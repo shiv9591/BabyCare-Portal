@@ -1,0 +1,83 @@
+﻿@model Core.Article
+
+@{
+    Layout = "~/Views/Shared/_ELayout.cshtml";
+}
+<div class="container mt-4">
+    <h2>Create Article</h2>
+
+<form asp-area="ExpertArea"
+      asp-controller="Article"
+      asp-action="Create"
+      method="post"
+      enctype="multipart/form-data">
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+
+    <div class="mb-3">
+            <label asp-for="ArticleTitle"></label>
+        <input asp-for="ArticleTitle" class="form-control" />
+        <span asp-validation-for="ArticleTitle" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ArticleTitleDesc"></label>
+            <textarea id="ArticleTitleDesc" asp-for="ArticleTitleDesc" class="form-control"></textarea>
+        <span asp-validation-for="ArticleTitleDesc" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Photo</label>
+        <input type="file" name="PhotoFile"
+               class="form-control" accept="image/*" />
+    </div>
+
+    <div class="mb-3">
+            <label asp-for="ArticleCategory">Article Category</label>
+        <select asp-for="ArticleCategoryID"
+                    asp-items="ViewBag.ArticleCategories"
+                class="form-select">
+            <option value="">Select Article Category</option>
+        </select>
+        <span asp-validation-for="ArticleCategoryID" class="text-danger"></span>
+    </div> 
+
+    <button type="submit" class="btn btn-success">Submit</button>
+</form>
+
+
+
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.4.2/classic/ckeditor.js"></script>
+
+    <script>
+        ClassicEditor
+        .create(document.querySelector('#ArticleTitleDesc'), {
+        toolbar: [
+        'heading',
+        '|',
+        'bold',
+        'italic',
+        'underline',
+        '|',
+        'bulletedList',
+        'numberedList',
+        '|',
+        'link',
+        'undo',
+        'redo'
+        ]
+        })
+        .then(editor => {
+        window.articleEditorInstance = editor;
+        })
+        .catch(error => {
+        console.error(error);
+        });
+    </script>
+
+</div>
+
+
+

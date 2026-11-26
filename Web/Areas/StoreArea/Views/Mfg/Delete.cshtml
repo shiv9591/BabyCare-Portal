@@ -1,0 +1,104 @@
+﻿@model Core.Mfg
+
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+    ViewData["Title"] = "Delete Mfg";
+}
+
+
+
+
+<div class="pagetitle">
+    <h1>Delete Mfg</h1>
+</div>
+
+<section class="section">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h5 class="card-title">
+                Delete Mfg
+            </h5>
+
+            <div class="alert alert-danger">
+                Are you sure you want to delete this Mfg?
+            </div>
+
+            <dl class="row">
+
+                <dt class="col-sm-3">
+                   Mfg Id
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.MfgID
+                </dd>
+
+                <dt class="col-sm-3">
+                    Mfg Name
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.MfgName
+                </dd>
+                <dt class="col-sm-3">
+                    Address
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.Address
+                </dd>
+                <dt class="col-sm-3">
+                    Email Id
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.EmailID
+                </dd>
+                <dt class="col-sm-3">
+                    Mobile No
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.MobileNo
+                </dd>
+                <dt class="col-sm-3">
+                    Contact Person Name
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.ContactPersonName
+                </dd>
+
+            </dl>
+
+            <form asp-action="Delete"
+                  method="post">
+
+                <input type="hidden"
+                       asp-for="MfgID" />
+
+                <button type="submit"
+                        class="btn btn-danger">
+
+                    <i class="bi bi-trash"></i>
+                    Delete
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

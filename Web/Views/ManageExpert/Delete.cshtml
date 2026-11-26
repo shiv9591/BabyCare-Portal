@@ -1,0 +1,120 @@
+﻿@model Core.Expert
+
+@{
+    Layout = "~/Areas/ExpertArea/Views/Shared/_ExpertLayout.cshtml";
+}
+
+<div class="pagetitle">
+
+    <h1>Delete Account</h1>
+
+    <nav>
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                Expert
+            </li>
+
+            <li class="breadcrumb-item">
+                Account
+            </li>
+
+            <li class="breadcrumb-item active">
+                Delete
+            </li>
+
+        </ol>
+    </nav>
+
+</div>
+
+
+<section class="section">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card">
+
+                <div class="card-body text-center">
+
+                    <div class="mt-4 mb-4">
+
+                        <i class="bi bi-exclamation-triangle text-danger"
+                           style="font-size: 60px;">
+                        </i>
+
+                    </div>
+
+                    <h4 class="text-danger">
+                        Delete Expert Account?
+                    </h4>
+
+                    <p class="mt-3">
+                        Are you sure you want to delete your account?
+                    </p>
+
+                    <p>
+                        <strong>
+                            @Model.FirstName @Model.LastName
+                        </strong>
+                    </p>
+
+                    <p class="text-muted">
+                        @Model.EmailID
+                    </p>
+
+                    <div class="alert alert-warning">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        This action cannot be undone.
+
+                    </div>
+
+
+                    <form asp-area=""
+                          asp-controller="ManageExpert"
+                          asp-action="DeleteConfirmed"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.ExpertID" />
+
+
+                        <button type="submit"
+                                class="btn btn-danger">
+
+                            <i class="bi bi-trash"></i>
+
+                            Yes, Delete My Account
+
+                        </button>
+
+
+                        <a asp-area="ExpertArea"
+                           asp-controller="ExpertHome"
+                           asp-action="Index"
+                           class="btn btn-secondary">
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            No, Go Back
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

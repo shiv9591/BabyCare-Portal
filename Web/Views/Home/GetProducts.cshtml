@@ -1,0 +1,755 @@
+﻿@using Microsoft.AspNetCore.Http
+@model IEnumerable<Product>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    bool isUserLoggedIn =!string.IsNullOrEmpty(Context.Session.GetString("UserID"));
+
+}
+
+@* @if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Message"]
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+    </div>
+} *@
+<style>
+  /*   tpp is reting star calculation */
+    .rating-stars {
+        display: inline-flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        gap: 2px;
+    }
+
+        .rating-stars input {
+            display: none;
+        }
+
+        .rating-stars label {
+            font-size: 24px;
+            cursor: pointer;
+            color: #ddd;
+            background: linear-gradient( 90deg, #ffc107 var(--fill), #ddd var(--fill) );
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+    .rating-count {
+        color: #555;
+        font-size: 14px;
+        margin-left: 6px;
+    }
+
+    
+
+    .baby-shop {
+        background: #fff8f5;
+        min-height: 100vh;
+        padding: 45px 0 60px;
+    }
+
+  
+    .baby-shop-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+        .baby-shop-header .small-title {
+            color: #ff7f9c;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .baby-shop-header h1 {
+            color: #263238;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+            .baby-shop-header h1 span {
+                color: #ff7f9c;
+            }
+
+        .baby-shop-header p {
+            color: #777;
+            font-size: 16px;
+            margin: 0;
+        }
+
+
+
+    .baby-sidebar {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+        margin-bottom: 25px;
+        position: sticky;
+        top: 20px;
+    }
+
+    .sidebar-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 700;
+        color: #263238;
+        padding-bottom: 15px;
+        margin-bottom: 18px;
+        border-bottom: 2px solid #ffe2e9;
+    }
+
+        .sidebar-heading i {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff0f4;
+            color: #ff6f91;
+            border-radius: 50%;
+        }
+
+    .sidebar-section {
+        margin-bottom: 28px;
+    }
+
+        .sidebar-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-section h6 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #444;
+            margin-bottom: 12px;
+        }
+
+    .cart-empty,
+    .compare-empty {
+        background: #f9fbfc;
+        border: 1px solid #edf0f2;
+        border-radius: 12px;
+        padding: 14px;
+        color: #888;
+        font-size: 13px;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+        .cart-empty i,
+        .compare-empty i {
+            color: #ff7f9c;
+            margin-right: 7px;
+        }
+
+
+    .products-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 16px 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+        .products-top h3 {
+            margin: 0;
+            color: #263238;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+    .product-count {
+        background: #fff0f4;
+        color: #ff6689;
+        border-radius: 30px;
+        padding: 7px 15px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .product-grid {
+        margin-left: -8px;
+        margin-right: -8px;
+    }
+
+    .product-col {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+
+    /* Product Card */
+    .product-card {
+        background: #ffffff;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #f0eeee;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        margin-bottom: 16px;
+        height: 100%;
+    }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(255, 127, 156, 0.18);
+        }
+
+
+    /* Product Image */
+    .product-image {
+        height: 145px;
+        background: linear-gradient(135deg, #fff7f9, #f5fbff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        position: relative;
+    }
+
+        .product-image img {
+            width: 100%;
+            height: 125px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.05);
+    }
+
+    .baby-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #ff7f9c;
+        color: white;
+        font-size: 9px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 20px;
+        z-index: 2;
+    }
+
+
+ 
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-name {
+        color: #263238;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0 0 5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .product-description {
+        color: #888;
+        font-size: 11px;
+        line-height: 1.4;
+        height: 32px;
+        overflow: hidden;
+        margin-bottom: 7px;
+    }
+
+    .product-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 9px;
+    }
+
+    .product-price {
+        color: #20a67a;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    .baby-stars {
+        color: #ffc107;
+        font-size: 9px;
+    }
+
+    .cart-count-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff0f4;
+        color: #ff6689;
+        border-radius: 10px;
+        padding: 10px 15px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+        .cart-count-box i {
+            font-size: 18px;
+        }
+
+        .cart-count-box .badge {
+            font-size: 12px;
+        }
+
+    .btn-add-cart {
+        width: 100%;
+        border: none;
+        border-radius: 7px;
+        padding: 7px 10px;
+        background: #ff7f9c;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+     .btn-add-cart:hover {
+            background: #ff6285;
+            color: white;
+        }
+
+        @* this is star css*@
+
+   
+    .rating-stars {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    .rating-stars input {
+        display: none;
+    }
+
+    .rating-stars label {
+        font-size: 30px;
+        color: #ccc;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label,
+        .rating-stars input:checked ~ label {
+            color: #ffc107;
+        }
+
+    .rating-stars input:disabled + label {
+        cursor: pointer;
+    }
+    
+
+    /* Desktop - 4 products */
+    @@media (min-width: 1200px) {
+
+        .product-col {
+            width: 25%;
+        }
+    }
+
+
+    /* Laptop - 3 products */
+    @@media (min-width: 768px) and (max-width: 1199px) {
+
+        .product-col {
+            width: 33.333%;
+        }
+    }
+
+
+    /* Mobile - 2 products */
+    @@media (max-width: 767px) {
+
+        .product-col {
+            width: 50%;
+        }
+
+        .product-image {
+            height: 130px;
+        }
+
+            .product-image img {
+                height: 110px;
+            }
+    }
+
+
+ 
+    @@media (max-width: 400px) {
+
+        .product-col {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="baby-shop">
+
+    <div class="container">
+        <div class="col-md-12">
+            @TempData["Message"]
+
+        </div>
+
+        <div class="baby-shop-header">
+
+            <div class="small-title">
+                <i class="fas fa-heart"></i>
+                BabyCare Store
+                <i class="fas fa-heart"></i>
+            </div>
+
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-3 col-md-4">
+                <div class="baby-sidebar sidebar-fixed">
+
+                    <div class="sidebar-section ">
+                        <h6>
+                            <i class="fas fa-list me-2"></i>
+                            Shop by Category
+                        </h6>
+
+                        <div class="list-group">
+
+                            <a asp-controller="Home"
+                               asp-action="GetProducts"
+                               asp-route-catid="0"
+                               class="list-group-item list-group-item-action">
+                                All Products
+                            </a>
+
+                            <a asp-controller="Home" asp-action="GetProducts"
+                               asp-route-catid="22"
+                               class="list-group-item list-group-item-action">
+                                Capsules
+                            </a>
+
+                            <a asp-controller="Home" asp-action="GetProducts"
+                               asp-route-catid="23"
+                               class="list-group-item list-group-item-action">
+                                Syrups
+                            </a>
+
+                            <a asp-controller="Home" asp-action="GetProducts"
+                               asp-route-catid="24"
+                               class="list-group-item list-group-item-action">
+                                Injections
+                            </a>
+
+                            <a asp-controller="Home" asp-action="GetProducts"
+                               asp-route-catid="25"
+                               class="list-group-item list-group-item-action">
+                                Creams
+                            </a>
+
+                            <a asp-controller="Home" asp-action="GetProducts"
+                               asp-route-catid="27"
+                               class="list-group-item list-group-item-action">
+                                Drops
+                            </a>
+
+                            <a asp-controller="Home" asp-action="GetProducts"
+                               asp-route-catid="29"
+                               class="list-group-item list-group-item-action">
+                                Sprays
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+         
+               
+            </div>
+
+
+            <div class="col-lg-9 col-md-8">
+
+                <div class="card mb-4"
+                     style="border:0; border-radius:15px;">
+
+                    <div class="card-body">
+
+                        <div class="row align-items-center">
+
+                          
+                            <div class="col-md-9">
+
+                                <form asp-controller="Home"
+                                      asp-action="GetProducts"
+                                      method="get">
+
+                                    <input type="hidden"
+                                           name="catid"
+                                           value="@Context.Request.Query["catid"]" />
+
+                                    <div class="input-group">
+
+                                        <input type="text"
+                                               name="search"
+                                               value="@Context.Request.Query["search"]"
+                                               class="form-control"
+                                               placeholder="Search product..." />
+
+                                        <button type="submit"
+                                                class="btn btn-primary">
+
+                                            <i class="fas fa-search"></i>
+                                            Search
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+
+                            <div class="col-md-3 mt-3 mt-md-0">
+
+                                @await Component.InvokeAsync("CartCountVC")
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="products-top">
+
+                    <h3>
+                        <i class="fas fa-baby"
+                           style="color:#ff7f9c;"></i>
+
+                        Baby Products
+                    </h3>
+
+                    <span class="product-count">
+
+                        <i class="fas fa-box-open me-1"></i>
+
+                        @(Model?.Count() ?? 0) Products
+
+                    </span>
+
+                </div>
+
+
+             
+                <div class="row">
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var temp in Model)
+                        {
+                            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 mb-3">
+
+                                <div class="product-card">
+
+                                  
+                                 @*    <div class="product-image">
+
+                                       <img src="~/ProductPhotos/@temp.ProductPhotoFile"
+                                             alt="@temp.ProductName" /> 
+
+                                    </div> *@
+
+                                    <div class="text-center mb-4">
+                                        @if (!string.IsNullOrEmpty(temp.ProductPhotoFile))
+                                        {
+                                            <img src="@Url.Content(temp.ProductPhotoFile)"
+                                                 class="bi-2-square shadow"
+                                                 style="width:150px;height:150px;object-fit:cover;"
+                                                 alt="Product Photo" />
+                                        }
+                                        else
+                                        {
+                                            <img src="~/assets/img/profile-img.jpg"
+                                                 class="rounded-circle shadow"
+                                                 style="width:150px;height:150px;object-fit:cover;"
+                                                 alt="Default Profile Photo" />
+                                        } 
+                                    </div>
+
+                                    <div class="product-info">
+
+                                        <h4 class="product-name">
+                                            @temp.ProductName
+                                        </h4>
+
+                                        <p class="product-description">
+                                            @temp.ProductDesc
+                                        </p>
+
+
+                                        <div class="product-bottom">
+
+                                            <span class="product-price">
+                                                ₹ @temp.Price
+                                            </span>
+
+                                        </div>
+                                      
+                                        @*    this is star *@
+
+                                        <div class="product-rating mt-2 mb-2">
+
+                                            <div class="rating-stars">
+
+                                                @for (int i = 5; i >= 1; i--)
+                                                {
+                                                    <input type="radio"
+                                                           name="rating-@temp.ProductID"
+                                                           value="@i"
+                                                           id="star-@i-@temp.ProductID"
+                                                           onchange="ratingSelected(@temp.ProductID, @i)" />
+
+                                                    <label for="star-@i-@temp.ProductID"
+                                                           title="@i stars"
+                                                           onclick="checkLogin(event, @temp.ProductID, @i)"
+                                                           style="--fill: @(Math.Max(0, Math.Min(1, temp.AverageRating - (i - 1))) * 100)%;">
+                                                        ★
+                                                    </label>
+                                                }
+
+                                                <span class="rating-count">
+                                                    (@temp.RatingCount)
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+                                        
+
+
+
+                                      
+
+
+                                        
+                                  
+
+                                        @if (temp.Offers != null && temp.Offers.Any())
+                                        {
+                                            foreach (var offer in temp.Offers)
+                                            {
+                                                <a class="btn btn-add-cart"
+                                                   asp-action="AddToCart"
+                                                   asp-controller="Cart"
+                                                   asp-route-prodid="@temp.ProductID"
+                                                   asp-route-offerid="@offer.OfferID">
+
+                                                    <i class="fas fa-shopping-cart me-1"></i>
+                                                    Add To Cart
+
+                                                </a>
+                                            }
+                                          
+                                        }
+
+                                        else
+                                        {
+                                            <a class="btn btn-add-cart"
+                                               asp-action="AddToCart"
+                                               asp-controller="Cart"
+                                               asp-route-prodid="@temp.ProductID"
+                                               asp-route-offerid="0">
+
+                                                <i class="fas fa-shopping-cart me-1"></i>
+                                                Add To Cart
+
+                                            </a>
+                                        }
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+
+                        <div class="col-12">
+
+                            <div class="text-center p-5">
+
+                                <i class="fas fa-search fa-2x mb-3"></i>
+
+                                <h5>No products found</h5>
+
+                                <p>
+                                    Try searching with another product name.
+                                </p>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+<script>
+    var isUserLoggedIn = @Json.Serialize(isUserLoggedIn);
+
+    function checkLogin(event, productId, rating) {
+
+        if (!isUserLoggedIn) {
+            event.preventDefault();
+
+            var returnUrl =
+                window.location.pathname + window.location.search;
+
+            window.location.href =
+                '@Url.Action("SignIn", "ManageUser", new { area = "" })'
+                + '?returnUrl=' + encodeURIComponent(returnUrl);
+
+            return;
+        }
+        else{
+
+        window.location.href =
+            '@Url.Action("Rate", "ProductRating", new { area = "" })'
+            + '?productId=' + productId
+            + '&rating=' + rating;
+        }
+    }
+</script>
+

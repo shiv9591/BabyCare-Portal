@@ -1,0 +1,34 @@
+﻿@model ProductOrder
+<div class="bg-info">
+    <table class="table table-striped">
+        <tr>
+            <td>Order ID</td>
+            <td>@Model.ProductOrderID
+                </td>
+            <td>Order Date</td>
+            <td>
+                @Model.OrderDate
+            </td>
+        </tr>
+        <tr>
+            <td>User Name</td>
+            <td>
+                @Model.Users.FirstName
+            </td>
+            <td>Is Paid</td>
+            @if(Model.IsPaid)
+            {
+                <td class="alert alert-info">
+                    Paid
+                </td>
+            }
+            else
+            {
+                <td class="alert alert-info">
+                   Not Paid
+                </td>
+            }
+        </tr>
+    </table>
+
+</div>

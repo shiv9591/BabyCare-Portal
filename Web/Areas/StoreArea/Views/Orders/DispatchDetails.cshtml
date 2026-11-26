@@ -1,0 +1,174 @@
+﻿@model ProductOrder
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+}
+
+
+<div class="card">
+
+    <div class="card-header">
+        <h2>Order Details</h2>
+    </div>
+
+    <div class="card-body">
+
+        <!-- Order Information -->
+        <table class="table table-bordered">
+
+            <tr>
+                <td>Order ID:</td>
+                <td>@Model.ProductOrderID</td>
+            </tr>
+
+            <tr>
+                <td>Date:</td>
+                <td>@Model.OrderDate</td>
+            </tr>
+
+            <tr>
+                <td>User Name:</td>
+                <td>@Model.Users?.FirstName</td>
+            </tr>
+
+            <tr>
+                <td>Is Paid:</td>
+
+                @if (Model.IsPaid)
+                {
+                    <td class="alert alert-success">Paid</td>
+                }
+                else
+                {
+                    <td class="alert alert-danger">Not Paid</td>
+                }
+
+            </tr>
+
+        </table>
+
+        <hr />
+
+        <!-- Product Order Details -->
+        <h2>Order Details</h2>
+
+        <table class="table table-bordered">
+
+            <thead>
+                <tr class="bg-info">
+                    <th>Sr.No</th>
+                    <th>Product Name</th>
+                    <th>Photo</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @{
+                    int srno = 1;
+                    decimal amount = 0;
+                    decimal totalamount = 0;
+                }
+
+                @foreach (var temp in Model.ProductOrderDetails)
+                {
+                    amount = temp.Qty * temp.Price;
+                    totalamount += amount;
+
+                    <tr>
+                        <td>@srno</td>
+
+                        <td>
+                            @temp.Product?.ProductName
+                        </td>
+
+                        <td>
+                            <img src="~/ProductPhotos/@temp.Product?.PhotoFile"
+                                 width="80"
+                                 height="50" />
+                        </td>
+
+                        <td>
+                            @temp.Qty
+                        </td>
+
+                        <td>
+                            @temp.Price
+                        </td>
+
+                        <td>
+                            @amount
+                        </td>
+                    </tr>
+
+                    srno++;
+                }
+
+                <tr>
+                    <td colspan="5" style="text-align:right;">
+                        <strong>Total</strong>
+                    </td>
+
+                    <td>
+                        <strong>@totalamount</strong>
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <hr />        <hr />
+
+
+        <h2>Payment Details</h2>
+        <table>
+            <tr>
+                <td>
+                    Payment Date :
+                </td>
+                <td>@Model.ProductOrderPayments.FirstOrDefault()?.PaymentDate</td>
+            </tr>
+            <tr>
+                <td>Payment Mode :</td>
+                <td>@Model.ProductOrderPayments.FirstOrDefault()?.PaymentMode</td>
+            </tr>
+            <tr>
+                <td>Amount :</td>
+                <td>@Model.ProductOrderPayments.FirstOrDefault()?.PaymentAmount</td>
+            </tr>
+        </table>
+    <h2>Dispatch Details</h2>
+    <table class="table table-bordered">
+        <tr>
+            <th>Dispatch Date</th>
+            <th>@Model.OrderDispatches.FirstOrDefault().OrderDispatchDate</th>
+        </tr>
+            <tr>
+                <th>Expected Reched Date</th>
+                <th>@Model.OrderDispatches.FirstOrDefault().ExpectedReachDate</th>
+            </tr>
+            <tr>
+                <th>Docket No</th>
+                <th>@Model.OrderDispatches.FirstOrDefault().DocketNo</th>
+            </tr>
+            <tr>
+                <th>Agency Name</th>
+                <th>@Model.OrderDispatches.FirstOrDefault().DispatchAgency.AgencyName</th>
+            </tr>
+           
+            <tr>
+                <th>Contact Person Name</th>
+                <th>@Model.OrderDispatches.FirstOrDefault().ContactPerson</th>
+            </tr>
+         @*    <tr>
+                <th>Contact No</th>
+                <th>@Model.OrderDispatches.FirstOrDefault().</th>
+            </tr> *@
+
+    </table>
+        <a asp-action="GetOrders" class="btn btn-success">Back</a>
+    </div>
+</div>

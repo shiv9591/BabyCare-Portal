@@ -1,0 +1,103 @@
+﻿@model ProductOrder
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+}
+<div class="card">
+    <div class="card-header">
+        <h2>order details</h2>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr>
+                <td> Order ID: </td>
+                <td>@Model.ProductOrderID</td>
+            </tr>
+            <tr>
+                <td> Date :</td>
+                <td>@Model.OrderDate</td>
+            </tr>
+            <tr>
+                <td> UserName: </td>
+                <td>@Model.Users?.FirstName</td>
+            </tr>
+            <tr>
+                <td> Is Paid : </td>
+                @if(Model.IsPaid)
+                {
+                    <td class="alert alert-success">Paid</td>
+                }
+                else
+                {
+                    <td class="alert alert-danger">Not Paid</td>
+                }
+
+            </tr>
+        </table>
+        <hr />
+        <h2>Order Details</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr class="bg-info">
+                    <th>Sr.no</th>
+                    <th>product name</th>
+                    <th>photo</th>
+                    <th>Qty</th>
+                    <th>price</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                @{
+                    int srno = 1;
+                    decimal amount = 0, totalamount = 0;
+                }
+                @foreach (var temp in Model.ProductOrderDetails)
+                {
+                    amount = temp.Qty * temp.Price;
+                    totalamount += amount;
+                    <tr>
+                        <td>@srno</td>
+                        <td>@temp.Product?.ProductName</td>
+                        <td><img src="~/ProductPhotos/@temp.Product.PhotoFile" width="80" height="50" /></td>
+                        <td>@temp.Qty</td>
+                        <td>@temp.Price</td>
+                        <td>@amount</td>
+                       
+                    </tr>
+                    srno++;
+
+
+                }
+                <tr>
+                    <td colspan="5" style="text-align:right;">
+                        Total
+                    </td>
+                    <td>@totalamount</td>
+                </tr>
+
+              
+            </tbody>
+        </table>
+        <hr />
+        <h2>Payment Details</h2>
+        <table>
+            <tr>
+                <td>Payment Date :
+                </td>
+                <td>@Model.ProductOrderPayments.FirstOrDefault()?.PaymentDate</td>
+            </tr>
+            <tr>
+                <td>Payment Mode :</td>
+                <td>@Model.ProductOrderPayments.FirstOrDefault()?.PaymentMode</td>
+            </tr>
+            <tr>
+                <td>Amount :</td>
+                <td>@Model.ProductOrderPayments.FirstOrDefault()?.PaymentAmount</td>
+            </tr>
+        </table>
+        <a asp-route-orderid="@Model.ProductOrderID" asp-action="DispatchOrder" class="btn tbn-success">Dispatch</a>
+        <a asp-action="GetOrders" class="btn btn-success">Back</a>
+    </div>
+</div>

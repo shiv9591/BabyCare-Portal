@@ -1,0 +1,128 @@
+﻿@{
+    Layout = "~/Areas/ExpertArea/Views/Shared/_ExpertLayout.cshtml";
+}
+
+<div class="pagetitle">
+
+    <h1>Expert Login</h1>
+
+    <nav>
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                Expert
+            </li>
+
+            <li class="breadcrumb-item active">
+                Login
+            </li>
+
+        </ol>
+    </nav>
+
+</div>
+
+
+<section class="section">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-5">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <h5 class="card-title text-center">
+                        Expert Login
+                    </h5>
+
+
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.Message
+                        </div>
+                    }
+
+
+                    <form asp-controller="ManageExpert"
+                          asp-action="Login"
+                          method="post">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email
+                            </label>
+
+                            <input type="email"
+                                   name="email"
+                                   class="form-control"
+                                   placeholder="Enter Email"
+                                   required />
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Password
+                            </label>
+
+                            <input type="password"
+                                   name="password"
+                                   class="form-control"
+                                   placeholder="Enter Password"
+                                   required />
+
+                        </div>
+
+
+                        <div class="d-grid">
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                <i class="bi bi-box-arrow-in-right"></i>
+
+                                Login
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- REGISTER -->
+
+                    <div class="text-center mt-4">
+
+                        <span class="text-muted">
+                            Don't have an Expert account?
+                        </span>
+
+                        <br />
+                        <a asp-area=""
+                           asp-controller="ManageExpert"
+                           asp-action="Register"
+                           class="btn btn-outline-success mt-2">
+
+                            <i class="bi bi-person-plus"></i>
+                            Register Now
+
+                        </a>
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

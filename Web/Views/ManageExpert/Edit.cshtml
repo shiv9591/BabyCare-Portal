@@ -1,0 +1,274 @@
+﻿@model Core.Expert
+@{
+    Layout = "~/Areas/ExpertArea/Views/Shared/_ExpertLayout.cshtml";
+}
+
+<div class="pagetitle">
+
+    <h1>Edit Expert Profile</h1>
+
+    <nav>
+        <ol class="breadcrumb">
+
+            <li class="breadcrumb-item">
+                Expert
+            </li>
+
+            <li class="breadcrumb-item">
+                Profile
+            </li>
+
+            <li class="breadcrumb-item active">
+                Edit
+            </li>
+
+        </ol>
+    </nav>
+
+</div>
+
+
+<section class="section">
+
+    <div class="row">
+
+        <div class="col-lg-12">
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Edit Profile
+                    </h5>
+                 
+
+                    <form asp-controller="ManageExpert"
+                          asp-action="Edit"
+                          asp-area=""
+                          method="post"
+                          enctype="multipart/form-data">
+                            
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               asp-for="ExpertID" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger">
+                        </div>
+
+
+                        <!-- FIRST NAME -->
+
+                        <div class="row mb-3">
+
+                            <label asp-for="FirstName"
+                                   class="col-sm-3 col-form-label">
+                                First Name
+                            </label>
+
+                            <div class="col-sm-9">
+
+                                <input asp-for="FirstName"
+                                       class="form-control" />
+
+                                <span asp-validation-for="FirstName"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- LAST NAME -->
+
+                        <div class="row mb-3">
+
+                            <label asp-for="LastName"
+                                   class="col-sm-3 col-form-label">
+                                Last Name
+                            </label>
+
+                            <div class="col-sm-9">
+
+                                <input asp-for="LastName"
+                                       class="form-control" />
+
+                                <span asp-validation-for="LastName"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+
+                        <div class="row mb-3">
+
+                            <label asp-for="EmailID"
+                                   class="col-sm-3 col-form-label">
+                                Email
+                            </label>
+
+                            <div class="col-sm-9">
+
+                                <input asp-for="EmailID"
+                                       class="form-control" />
+
+                                <span asp-validation-for="EmailID"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PROFILE PHOTO -->
+
+                        <div class="row mb-3">
+
+                            <label class="col-sm-3 col-form-label">
+                                Profile Photo
+                            </label>
+
+                            <div class="col-sm-9">
+
+                              @*   @if (!string.IsNullOrEmpty(Model.Expertphoto))
+                                {
+                                    <img src="@Url.Content(Model.Expertphoto)"
+                                         width="120"
+                                         height="120"
+                                         class="rounded-circle mb-3"
+                                         style="object-fit:cover;" />
+                                } *@
+
+
+                                <input asp-for="PhotoFile"
+                                       type="file"
+                                       class="form-control"
+                                       accept="image/*" />
+
+                                <span asp-validation-for="PhotoFile"
+                                      class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+                        <!-- MOBILE -->
+
+                        <div class="row mb-3">
+
+                            <label asp-for="MobileNo"
+                                   class="col-sm-3 col-form-label">
+                                Mobile Number
+                            </label>
+
+                            <div class="col-sm-9">
+
+                                <input asp-for="MobileNo"
+                                       class="form-control" />
+
+                                <span asp-validation-for="MobileNo"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ADDRESS -->
+
+                        <div class="row mb-3">
+
+                            <label asp-for="Address"
+                                   class="col-sm-3 col-form-label">
+                                Address
+                            </label>
+
+                            <div class="col-sm-9">
+
+                                <textarea asp-for="Address"
+                                          class="form-control"
+                                          rows="3"></textarea>
+
+                                <span asp-validation-for="Address"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PROFILE DESCRIPTION -->
+
+                        <div class="row mb-3">
+
+                            <label asp-for="ProfileDescription"
+                                   class="col-sm-3 col-form-label">
+                                Profile Description
+                            </label>
+
+                            <div class="col-sm-9">
+
+                                <textarea asp-for="ProfileDescription"
+                                          class="form-control"
+                                          rows="5"></textarea>
+
+                                <span asp-validation-for="ProfileDescription"
+                                      class="text-danger">
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+
+
+                        <!-- BUTTONS -->
+
+                        <div class="row mb-3">
+
+                            <div class="col-sm-9 offset-sm-3">
+
+                                <button type="submit"
+                                        class="btn btn-primary">
+
+                                    <i class="bi bi-save"></i>
+                                    Save Changes
+
+                                </button>
+
+
+                                <a asp-area="ExpertArea"
+                                   asp-controller="ExpertHome"
+                                   asp-action="MyProfile"
+                                   class="btn btn-secondary">
+                                    <i class="bi bi-arrow-left"></i>
+                                    Back
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+

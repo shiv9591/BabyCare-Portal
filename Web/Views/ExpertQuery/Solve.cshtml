@@ -1,0 +1,87 @@
+﻿@model Core.ExpertQuery
+
+@{
+    ViewData["Title"] = "Solve Query";
+    Layout = "~/Areas/ExpertArea/Views/Shared/_ExpertLayout.cshtml";
+}
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Solve Query</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label class="form-label">ExpertQueryID</label>
+                <input class="form-control"
+                       value="@Model.ExpertQueryID"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">QueryTitle</label>
+                <input class="form-control"
+                       value="@Model.QueryTitle"
+                       readonly />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">QueryDescription</label>
+                <textarea class="form-control"
+                          rows="4"
+                          readonly>@Model.QueryDescription</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">UserID</label>
+                <input class="form-control"
+                       value="@Model.UserID"
+                       readonly />
+            </div>
+
+            <form asp-area=""
+                  asp-controller="ExpertQuery"
+                  asp-action="Solve"
+                  asp-route-id="@Model.ExpertQueryID"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label">Your Solution</label>
+
+                    <textarea name="QuerySolutionDesc"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Enter your solution here..."
+                              required></textarea>
+
+                    @Html.ValidationMessage(
+                        "QuerySolutionDesc",
+                        new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Submit Solution
+                </button>
+
+                <a asp-area=""
+                   asp-controller="ExpertQuery"
+                   asp-action="NewQueries"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+            </form>
+        </div>
+    </div>
+
+</div>

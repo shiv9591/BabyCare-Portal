@@ -1,0 +1,113 @@
+﻿@model IEnumerable<Core.Country>
+@{
+    Layout = "~/Areas/AdminArea/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Country";
+}
+
+
+<div class="pagetitle">
+    <h1>Country</h1>
+
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-area="AdminArea"
+                   asp-controller="AdminHome"
+                   asp-action="Index">
+                    Home
+                </a>
+            </li>
+
+            <li class="breadcrumb-item active">
+                Country
+            </li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h5 class="card-title">
+                    Country List
+                </h5>
+
+                <a asp-area="AdminArea"
+                   asp-controller="Country"
+                   asp-action="Create"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-plus-circle"></i>
+                    Add Country
+
+                </a>
+
+            </div>
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Country ID</th>
+                        <th>Country Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @item.CountryID
+                            </td>
+
+                            <td>
+                                @item.CountryName
+                            </td>
+
+                            <td>
+
+                                <a asp-area="AdminArea"
+                                   asp-controller="Country"
+                                   asp-action="Edit"
+                                   asp-route-id="@item.CountryID"
+                                   class="btn btn-sm btn-warning">
+
+                                    <i class="bi bi-pencil"></i>
+                                    Edit
+
+                                </a>
+
+                                <a asp-area="AdminArea"
+                                   asp-controller="Country"
+                                   asp-action="Delete"
+                                   asp-route-id="@item.CountryID"
+                                   class="btn btn-sm btn-danger">
+
+                                    <i class="bi bi-trash"></i>
+                                    Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>

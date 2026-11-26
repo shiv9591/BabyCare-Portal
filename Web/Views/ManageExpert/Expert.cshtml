@@ -1,0 +1,166 @@
+﻿@using Web.Models
+@model IEnumerable<ExpertViewModel>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .expert-card {
+        background: white;
+        border-radius: 15px;
+        padding: 22px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        border: 1px solid #eee;
+        transition: 0.3s;
+    }
+
+        .expert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 22px rgba(0,0,0,0.13);
+        }
+
+    .expert-photo {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #f1e5f5;
+    }
+
+    .expert-name {
+        font-size: 19px;
+        font-weight: 700;
+        color: #333;
+        margin-top: 12px;
+    }
+
+    .expert-description {
+        color: #666;
+        line-height: 1.7;
+    }
+
+    .query-box {
+        background: #f8f1fb;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .query-count {
+        font-size: 30px;
+        font-weight: bold;
+        color: #8e44ad;
+    }
+
+    .ask-btn {
+        display: inline-block;
+        background: #8e44ad;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 12px;
+    }
+
+        .ask-btn:hover {
+            background: #6c3483;
+            color: white;
+        }
+
+    .top-expert {
+        color: #d49b00;
+        font-weight: bold;
+        font-size: 13px;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Our Experts</h2>
+
+   
+
+    @foreach (var item in Model)
+    {
+        <div class="expert-card">
+
+            <div class="row align-items-center">
+
+                <!-- LEFT SIDE: PHOTO AND NAME -->
+
+                <div class="col-md-3 text-center">
+
+                    @if (item.QueryCount == Model.Max(x => x.QueryCount)
+                        && item.QueryCount > 0)
+                    {
+                        <div class="top-expert mb-2">
+                            🏆 TOP EXPERT
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(item.Expert.Expertphoto))
+                    {
+                        <img src="@Url.Content(item.Expert.Expertphoto)"
+                             class="expert-photo"
+                             alt="Expert Photo" />
+                    }
+                    else
+                    {
+                        <img src="~/images/default-profile.png"
+                             class="expert-photo"
+                             alt="Default Photo" />
+                    }
+
+                    <div class="expert-name">
+                        @item.Expert.FirstName @item.Expert.LastName
+                    </div>
+
+                </div>
+
+                <!-- MIDDLE: EXPERT DETAILS -->
+
+                <div class="col-md-5">
+
+                    <h5 class="fw-bold">Expert Profile</h5>
+
+                    <p class="expert-description">
+                        @item.Expert.ProfileDescription
+                    </p>
+
+                  
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="query-box">
+
+                        <h5>Query Solutions</h5>
+
+                        <div class="query-count">
+                            @item.QueryCount
+                        </div>
+
+                      
+
+                        <a asp-controller="ExpertQuery"
+                           asp-action="Index"
+                           asp-route-expertId="@item.Expert.ExpertID"
+                           class="ask-btn">
+
+                            Ask Query
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

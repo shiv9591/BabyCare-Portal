@@ -1,0 +1,52 @@
+﻿@model Core.ArticleCategory
+
+@{
+    Layout = "~/Areas/AdminArea/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Article Category";
+}
+
+<div class="container py-4">
+    <div class="card shadow">
+        <div class="card-header">
+            <h4>Edit Article Category</h4>
+        </div>
+
+        <div class="card-body">
+            <form asp-action="Edit"
+                  asp-controller="ArticleCategory"
+                  asp-area="AdminArea"
+                  method="post">
+
+              
+
+                <input type="hidden"
+                       asp-for="ArticleCategoryID" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ArticleCategoryName"
+                           class="form-label">
+                        Category Name
+                    </label>
+
+                    <input asp-for="ArticleCategoryName"
+                           class="form-control" />
+
+                    <span asp-validation-for="ArticleCategoryName"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Update
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

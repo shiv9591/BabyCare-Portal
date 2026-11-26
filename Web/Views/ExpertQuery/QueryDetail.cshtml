@@ -1,0 +1,117 @@
+﻿@model ExpertQuery
+
+@{
+    Layout = "~/Areas/StoreArea/Views/Shared/_StoreLayout.cshtml";
+}
+<h2> Please fill Following Dispatch Details</h2>
+
+<html>
+<head>
+   
+</head>
+<body>
+    <!-- Order Summary -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-receipt"></i>
+                Order Summary
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- Order ID -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-hash"></i>
+                            Order ID
+                        </div>
+
+                        <h5 class="mt-2 mb-0">
+                            @ViewBag.ProductOrderID
+                        </h5>
+
+                    </div>
+                </div>
+
+
+                <!-- User Name -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-person"></i>
+                            Customer
+                        </div>
+
+                        <h5 class="mt-2 mb-0">
+                            @ViewBag.UserName
+                        </h5>
+
+                    </div>
+                </div>
+
+
+                <!-- Payment Status -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-credit-card"></i>
+                            Payment Status
+                        </div>
+
+                        <div class="mt-2">
+
+                            @if (ViewBag.IsPaid == true)
+                            {
+                                <span class="badge bg-success fs-6 px-3 py-2">
+                                    <i class="bi bi-check-circle"></i>
+                                    Paid
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger fs-6 px-3 py-2">
+                                    <i class="bi bi-x-circle"></i>
+                                    Not Paid
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Total Amount -->
+                <div class="col-md-3">
+                    <div class="border rounded p-3 h-100 bg-light">
+
+                        <div class="text-muted small">
+                            <i class="bi bi-currency-rupee"></i>
+                            Total Amount
+                        </div>
+
+                        <h5 class="mt-2 mb-0 text-success">
+                            ₹ @ViewBag.TotalAmount
+                        </h5>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <hr />
+    <hr />
+    </body>
+    </html>
